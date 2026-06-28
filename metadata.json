@@ -1,0 +1,6 @@
+{
+  "name": "Deadline Guardian",
+  "description": "An AI-powered productivity platform that prevents missed deadlines through real-time risk predictions, smart prioritization, automated schedule generation, and conversational planning.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

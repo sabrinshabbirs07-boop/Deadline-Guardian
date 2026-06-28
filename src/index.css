@@ -1,0 +1,285 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Theme color token exposures */
+  --color-theme-bg: var(--background);
+  --color-theme-card: var(--card-background);
+  --color-theme-text: var(--text-color);
+  --color-theme-sidebar: var(--sidebar-color);
+  --color-theme-border: var(--border-color);
+  --color-theme-button: var(--button-color);
+}
+
+@utility animate-spin-slow {
+  animation: spin 8s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Light Theme Variables - Ultra-Readable, Premium SaaS */
+:root {
+  --background: #f8fafc;
+  --card-background: #ffffff;
+  --text-color: #0f172a;
+  --sidebar-color: #ffffff;
+  --border-color: #cbd5e1;
+  --button-color: #4f46e5;
+
+  /* Text Contrast Specifics */
+  --text-main: #0f172a;       /* Deep slate-900 charcoal/black for headings */
+  --text-body: #1e293b;       /* Slate-800 dark gray for readable body */
+  --text-muted: #475569;      /* Slate-600 strong dark gray for labels/secondary text */
+  
+  /* Nested & Accents */
+  --nested-bg: #f1f5f9;       /* Light gray panel nests */
+  --card-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.05), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+  --card-border: #cbd5e1;     /* Highly visible boundaries */
+  
+  /* Sidebar Specifics */
+  --sidebar-text: #475569;
+  --sidebar-hover-bg: #f1f5f9;
+  --sidebar-hover-text: #0f172a;
+  --sidebar-border: #cbd5e1;
+}
+
+/* Dark Theme Variables - Sophisticated Midnight Tone */
+.dark {
+  --background: #080b11;
+  --card-background: #111827;
+  --text-color: #f8fafc;
+  --sidebar-color: #0c101d;
+  --border-color: #1e293b;
+  --button-color: #6366f1;
+
+  /* Text Contrast Specifics */
+  --text-main: #f8fafc;       /* Bright crisp white */
+  --text-body: #e2e8f0;       /* Smooth off-white/light-gray */
+  --text-muted: #94a3b8;      /* Slate blue for secondary notes */
+
+  /* Nested & Accents */
+  --nested-bg: #151e2e;
+  --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
+  --card-border: #1e293b;
+
+  /* Sidebar Specifics */
+  --sidebar-text: #94a3b8;
+  --sidebar-hover-bg: #1e293b;
+  --sidebar-hover-text: #ffffff;
+  --sidebar-border: #1e293b;
+}
+
+/* Global 0.3s transition on every themeable property for premium presentation */
+*, ::before, ::after {
+  transition-property: background-color, border-color, text-decoration-color, fill, stroke, color, box-shadow;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+/* Ensure body respects active theme variables */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--background) !important;
+  color: var(--text-color) !important;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+}
+
+/* --- Structural Theme Variable Mappings --- */
+
+/* Main layout containers backgrounds */
+main,
+.bg-slate-50,
+.dark .dark\:bg-slate-950 {
+  background-color: var(--background) !important;
+}
+
+/* Card components backgrounds with rounded corners */
+.rounded-3xl.bg-white,
+.rounded-2xl.bg-white,
+.rounded-xl.bg-white,
+.dark .dark\:bg-slate-900.rounded-3xl,
+.dark .dark\:bg-slate-900.rounded-2xl,
+.dark .dark\:bg-slate-900.rounded-xl {
+  background-color: var(--card-background) !important;
+  border-color: var(--card-border) !important;
+  box-shadow: var(--card-shadow) !important;
+}
+
+/* Also catch general elements with white/slate background classes that behave as cards */
+.bg-white,
+.dark .dark\:bg-slate-900,
+.dark .dark\:bg-slate-950\/60,
+.dark .dark\:bg-slate-900\/60 {
+  background-color: var(--card-background) !important;
+}
+
+/* Nested panel overlays, warning boxes, forms nests */
+.bg-slate-50\/50,
+.bg-slate-50\/80,
+.bg-slate-100,
+.bg-slate-100\/50,
+.dark .dark\:bg-slate-850,
+.dark .dark\:bg-slate-850\/50,
+.dark .dark\:bg-slate-950\/20,
+.dark .dark\:bg-slate-950\/45 {
+  background-color: var(--nested-bg) !important;
+}
+
+/* Sidebar context container */
+#sidebar-container,
+aside {
+  background-color: var(--sidebar-color) !important;
+  border-color: var(--sidebar-border) !important;
+}
+
+/* Sidebar item specific styles to guarantee extreme readability and hover effects */
+#sidebar-container button:not(.bg-indigo-600) {
+  color: var(--sidebar-text) !important;
+}
+
+#sidebar-container button:not(.bg-indigo-600) svg {
+  color: var(--sidebar-text) !important;
+}
+
+#sidebar-container button:not(.bg-indigo-600):hover {
+  background-color: var(--sidebar-hover-bg) !important;
+  color: var(--sidebar-hover-text) !important;
+}
+
+#sidebar-container button:not(.bg-indigo-600):hover svg {
+  color: var(--sidebar-hover-text) !important;
+}
+
+#sidebar-container button.bg-indigo-600,
+#sidebar-container button[id^="nav-"].bg-indigo-600 {
+  background-color: var(--button-color) !important;
+  color: #ffffff !important;
+}
+
+/* --- High-Contrast Readable Text Elements --- */
+
+/* Main/Heading Text */
+.text-slate-900,
+.text-slate-850,
+.text-slate-800,
+.text-neutral-900,
+.text-neutral-800,
+.text-gray-900,
+.text-gray-800,
+.dark .dark\:text-slate-100,
+.dark .dark\:text-slate-200,
+.dark .dark\:text-white {
+  color: var(--text-main) !important;
+}
+
+/* Body Text */
+.text-slate-750,
+.text-slate-700,
+.text-slate-650,
+.text-slate-600,
+.text-neutral-700,
+.text-neutral-600,
+.text-gray-700,
+.text-gray-600,
+.dark .dark\:text-slate-300,
+.dark .dark\:text-slate-400 {
+  color: var(--text-body) !important;
+}
+
+/* Secondary/Muted/Label Text */
+.text-slate-550,
+.text-slate-500,
+.text-slate-450,
+.text-slate-400,
+.text-neutral-500,
+.text-neutral-400,
+.text-gray-500,
+.text-gray-400,
+.dark .dark\:text-slate-500,
+.dark .dark\:text-slate-600 {
+  color: var(--text-muted) !important;
+}
+
+/* --- Form Elements Theme Bindings --- */
+input, select, textarea {
+  background-color: var(--card-background) !important;
+  color: var(--text-main) !important;
+  border-color: var(--border-color) !important;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--button-color) !important;
+}
+
+/* --- Separator Borders --- */
+.border-slate-150,
+.border-slate-200,
+.border-slate-300,
+.dark .dark\:border-slate-800,
+.dark .dark\:border-slate-850,
+.dark .dark\:border-slate-900,
+.dark .dark\:border-slate-800\/60,
+.dark .dark\:border-slate-800\/80 {
+  border-color: var(--border-color) !important;
+}
+
+/* --- Primary Theme Buttons & Icons --- */
+.bg-indigo-600,
+.bg-indigo-650,
+.dark .dark\:bg-indigo-600,
+.dark .dark\:bg-indigo-500 {
+  background-color: var(--button-color) !important;
+  color: #ffffff !important;
+}
+
+.text-indigo-600,
+.dark .dark\:text-indigo-400,
+.text-indigo-550 {
+  color: var(--button-color) !important;
+}
+
+.border-indigo-600,
+.border-indigo-250,
+.border-indigo-200,
+.dark .dark\:border-indigo-900 {
+  border-color: var(--button-color) !important;
+}
+
+/* Soft Buttons / Accent Hover Nests */
+.hover\:bg-indigo-50:hover,
+.dark .dark\:hover\:bg-indigo-950\/25:hover {
+  background-color: rgba(99, 102, 241, 0.1) !important;
+  color: var(--button-color) !important;
+}
+
+.bg-indigo-50,
+.dark .dark\:bg-indigo-950\/45 {
+  background-color: rgba(99, 102, 241, 0.08) !important;
+}
+
+/* --- Charts Grids & SVGs Adaptations --- */
+svg line,
+svg.text-slate-100,
+.dark svg.dark\:text-slate-800 {
+  stroke: var(--border-color) !important;
+}
+
+/* Ensure SVG icons respond dynamically to parent focus */
+svg.text-slate-800, svg.text-slate-900, svg.text-slate-700,
+.dark svg.dark\:text-slate-100, .dark svg.dark\:text-slate-200, .dark svg.dark\:text-slate-300 {
+  color: var(--text-main) !important;
+}
