@@ -195,15 +195,25 @@ Includes:
 # 🏗️ System Architecture
 
 User
+
 ↓
+
 Deadline Guardian Dashboard
+
 ↓
+
 AI Analysis Engine
+
 ↓
+
 Google Gemini API
+
 ↓
+
 Smart Recommendations
+
 ↓
+
 Improved Productivity
 
 
