@@ -193,7 +193,7 @@ Includes:
 ---
 
 # 🏗️ System Architecture
-
+```
 User
 
 ↓
@@ -215,6 +215,7 @@ Smart Recommendations
 ↓
 
 Improved Productivity
+```
 
 
 
